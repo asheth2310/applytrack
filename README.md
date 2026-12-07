@@ -2,6 +2,8 @@
 
 An accessible, mobile-first job application tracker. It uses **Next.js 16 (App Router) + TypeScript**, a REST API with **Zod** validation, and **PostgreSQL**, and it's containerized for **Google Cloud Run** with Cloud SQL.
 
+**Live demo:** https://applytrack-gilt.vercel.app (on Vercel. Every push to `main` redeploys.)
+
 It's built to **WCAG 2.2 AA**. Every screen state (empty, populated, validation errors, modal dialog) is checked by automated axe audits in light mode, dark mode and on a phone viewport, and the whole flow is tested keyboard-only.
 
 ![Desktop](docs/desktop.png)
@@ -74,6 +76,10 @@ TEST_DATABASE_URL=postgres://localhost/applytrack_test npm test   # unit + Postg
 npm run build && npm run test:e2e                                  # Playwright + axe
 npm start & npm run lighthouse
 ```
+
+## Deploy to Vercel
+
+The live demo runs on Vercel, imported from this repo with the Next.js preset. Without `DATABASE_URL` it uses the in-memory store, so demo data resets whenever the serverless function cold-starts. To persist data, add a Postgres database (for example Neon from the Vercel Marketplace), run `db/schema.sql` against it, and set `DATABASE_URL` in the project's environment variables.
 
 ## Deploy to Google Cloud Run
 
